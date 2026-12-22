@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { trackLead } from "../lib/analytics";
 
 const fieldClass =
   "min-h-12 w-full min-w-0 rounded-xl border border-navy/15 bg-white px-4 py-3 text-base text-ink placeholder:text-navy/40 outline-none transition focus:border-teal focus:ring-4 focus:ring-cyan/30";
@@ -27,17 +28,20 @@ export default function ContactForm() {
     setResult(null);
 
     const form = e.currentTarget;
+    const fields = Object.fromEntries(new FormData(form));
 
     try {
       const res = await fetch("/api/contact/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        body: JSON.stringify(fields),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || "Sorry, your message could not be sent.");
 
       setResult({ ok: true, message: "Thank you. Your enquiry has been sent — our team will be in touch shortly." });
+      // The API answers "ok" to bots that fill the hidden field; those are not leads.
+      if (!fields.website) trackLead(String(fields.interest));
       form.reset();
     } catch (err) {
       setResult({

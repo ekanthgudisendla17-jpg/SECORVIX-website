@@ -1,5 +1,8 @@
 export const siteUrl = "https://secorvix-ai.com";
 
+// Google Analytics 4 measurement ID (e.g. "G-XXXXXXXXXX"). Empty = Analytics is off.
+export const gaMeasurementId = "";
+
 // Company contact details shown in the footer and on the Contact page.
 // To show a phone number, fill in `phone` (e.g. "+91 98765 43210"); leave it empty to hide it.
 export const contact = {
