@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
+import { siteDescription, siteTitle } from "./lib/seo";
 import { siteUrl } from "./lib/site";
 
 const geistSans = Geist({
@@ -20,24 +21,14 @@ const plexMono = IBM_Plex_Mono({
 // The site is small, so per-request rendering is cheap and always current.
 export const dynamic = "force-dynamic";
 
-const description =
-  "SECORVIX delivers cybersecurity, security integration, managed security, AI-driven cyber intelligence and cyber resilience solutions for modern enterprises.";
-
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  // Canonical and Open Graph tags are set per page with pageMetadata() in lib/seo.ts.
   title: {
-    default: "SECORVIX | Cybersecurity, Integration & AI",
+    default: siteTitle,
     template: "%s | SECORVIX",
   },
-  description,
-  openGraph: {
-    type: "website",
-    siteName: "SECORVIX",
-    title: "SECORVIX | Cybersecurity, Integration & AI",
-    description,
-    url: siteUrl,
-    images: [{ url: "/images/hero-home.webp", width: 1920, height: 1080 }],
-  },
+  description: siteDescription,
   twitter: {
     card: "summary_large_image",
   },

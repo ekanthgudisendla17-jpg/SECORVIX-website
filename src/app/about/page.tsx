@@ -1,16 +1,20 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Footer from "../components/Footer";
+import JsonLd from "../components/JsonLd";
 import Navbar from "../components/Navbar";
 import { CtaBand, PageHero, SectionHeader } from "../components/ui";
 import { principles } from "../lib/content";
+import { pageJsonLd, pageMetadata, type PageSeo } from "../lib/seo";
 
-export const metadata: Metadata = {
+const seo: PageSeo = {
   title: "About",
   description:
     "SECORVIX brings together cybersecurity expertise, system integration, security intelligence and AI to build secure, visible and resilient digital environments.",
-  alternates: { canonical: "/about/" },
+  path: "/about/",
 };
+
+export const metadata: Metadata = pageMetadata(seo);
 
 const statements = [
   ["Vision", "To become a trusted global cybersecurity integration and cyber-resilience partner for the digital enterprise."],
@@ -32,6 +36,7 @@ const approach = [
 export default function AboutPage() {
   return (
     <main>
+      <JsonLd data={pageJsonLd(seo)} />
       <Navbar />
 
       <PageHero

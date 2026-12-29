@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Footer from "../components/Footer";
+import JsonLd from "../components/JsonLd";
 import Navbar from "../components/Navbar";
 import { Arrow, CtaBand, SectionHeader, buttonGhost, buttonPrimary } from "../components/ui";
 import { capabilities, slugify } from "../lib/content";
@@ -17,13 +18,16 @@ import {
   type Domain,
   type Technology,
 } from "../lib/technologies";
+import { pageJsonLd, pageMetadata, type PageSeo } from "../lib/seo";
 
-export const metadata: Metadata = {
+const seo: PageSeo = {
   title: "Security Solutions & Technologies",
   description:
     "Firewalls, EDR and XDR, IAM, MFA and PAM, SIEM and SOAR, DLP, cloud, application and API security, backup and recovery — the security technologies SECORVIX designs, integrates and operates.",
-  alternates: { canonical: "/security-technologies/" },
+  path: "/security-technologies/",
 };
+
+export const metadata: Metadata = pageMetadata(seo);
 
 const pad = (n: number) => String(n + 1).padStart(2, "0");
 
@@ -151,6 +155,7 @@ function LayersDiagram() {
 export default function SecurityTechnologiesPage() {
   return (
     <main>
+      <JsonLd data={pageJsonLd(seo)} />
       <Navbar />
 
       {/* Hero */}

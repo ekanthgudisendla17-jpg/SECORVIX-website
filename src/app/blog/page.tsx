@@ -2,23 +2,28 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Footer from "../components/Footer";
+import JsonLd from "../components/JsonLd";
 import Navbar from "../components/Navbar";
 import PostCard from "../components/PostCard";
 import { Arrow, PageHero } from "../components/ui";
 import { coverOf, formatDate, getPosts } from "../lib/posts";
+import { pageJsonLd, pageMetadata, type PageSeo } from "../lib/seo";
 
-export const metadata: Metadata = {
+const seo: PageSeo = {
   title: "Blog",
   description:
     "Cybersecurity articles from SECORVIX on security integration, AI-driven security operations, Zero Trust and cyber resilience.",
-  alternates: { canonical: "/blog/" },
+  path: "/blog/",
 };
+
+export const metadata: Metadata = pageMetadata(seo);
 
 export default async function BlogPage() {
   const [featured, ...others] = await getPosts();
 
   return (
     <main>
+      <JsonLd data={pageJsonLd(seo)} />
       <Navbar />
 
       <PageHero

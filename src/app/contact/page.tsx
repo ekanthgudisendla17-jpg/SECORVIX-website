@@ -1,16 +1,20 @@
 import type { Metadata } from "next";
 import Footer from "../components/Footer";
+import JsonLd from "../components/JsonLd";
 import Navbar from "../components/Navbar";
 import { PageHero } from "../components/ui";
 import ContactForm from "./ContactForm";
 import { contact, telHref } from "../lib/site";
+import { pageJsonLd, pageMetadata, type PageSeo } from "../lib/seo";
 
-export const metadata: Metadata = {
+const seo: PageSeo = {
   title: "Contact",
   description:
     "Talk to SECORVIX about security architecture, integration, managed security, AI-powered cybersecurity and cyber resilience.",
-  alternates: { canonical: "/contact/" },
+  path: "/contact/",
 };
+
+export const metadata: Metadata = pageMetadata(seo);
 
 const topics = [
   ["Cybersecurity", "Security architecture, assessments and protection."],
@@ -21,6 +25,7 @@ const topics = [
 export default function ContactPage() {
   return (
     <main>
+      <JsonLd data={pageJsonLd(seo)} />
       <Navbar />
 
       <PageHero
