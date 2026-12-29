@@ -1,15 +1,19 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Footer from "../components/Footer";
+import JsonLd from "../components/JsonLd";
 import Navbar from "../components/Navbar";
 import { CtaBand, PageHero, SectionHeader } from "../components/ui";
+import { pageJsonLd, pageMetadata, type PageSeo } from "../lib/seo";
 
-export const metadata: Metadata = {
+const seo: PageSeo = {
   title: "Cyber Resilience",
   description:
     "Risk assessment, vulnerability management, incident response planning, cyber recovery and security validation to anticipate, withstand and recover from cyber incidents.",
-  alternates: { canonical: "/cyber-resilience/" },
+  path: "/cyber-resilience/",
 };
+
+export const metadata: Metadata = pageMetadata(seo);
 
 const framework = ["Anticipate", "Prevent", "Detect", "Respond", "Recover", "Improve"];
 
@@ -27,6 +31,7 @@ const services = [
 export default function CyberResiliencePage() {
   return (
     <main>
+      <JsonLd data={pageJsonLd(seo, { service: true })} />
       <Navbar />
 
       <PageHero

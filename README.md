@@ -15,6 +15,7 @@ npm run build    # static export to ./out
 | Path | Contents |
 |---|---|
 | `src/app/lib/site.ts` | Site URL, navigation, **social media links**, sitemap routes |
+| `src/app/lib/seo.ts` | Canonical, social sharing tags and structured data for every page |
 | `src/app/lib/content.ts` | Principles, capabilities and industries copy |
 | `src/app/lib/posts.ts` | Loads published blog posts from the server API at build time |
 | `src/app/admin/` | Blog dashboard (`/admin/`): posts list, editor, account |

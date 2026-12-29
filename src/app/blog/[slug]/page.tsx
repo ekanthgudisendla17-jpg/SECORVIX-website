@@ -3,10 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Footer from "../../components/Footer";
+import JsonLd from "../../components/JsonLd";
 import Navbar from "../../components/Navbar";
 import PostCard from "../../components/PostCard";
 import { CtaBand } from "../../components/ui";
 import { coverOf, formatDate, getPosts } from "../../lib/posts";
+import { postJsonLd, siteName } from "../../lib/seo";
 
 export const dynamicParams = false;
 
@@ -36,6 +38,8 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
     alternates: { canonical: `/blog/${post.slug}/` },
     openGraph: {
       type: "article",
+      siteName,
+      url: `/blog/${post.slug}/`,
       title,
       description,
       publishedTime: post.date,
@@ -55,6 +59,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
 
   return (
     <main>
+      <JsonLd data={postJsonLd(post)} />
       <Navbar />
 
       <article>

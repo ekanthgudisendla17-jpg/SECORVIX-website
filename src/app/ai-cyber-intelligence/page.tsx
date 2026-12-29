@@ -1,15 +1,19 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Footer from "../components/Footer";
+import JsonLd from "../components/JsonLd";
 import Navbar from "../components/Navbar";
 import { CtaBand, PageHero, SectionHeader } from "../components/ui";
+import { pageJsonLd, pageMetadata, type PageSeo } from "../lib/seo";
 
-export const metadata: Metadata = {
+const seo: PageSeo = {
   title: "AI & Cyber Intelligence",
   description:
     "AI-assisted detection, intelligent analysis and automated response that augment human security expertise.",
-  alternates: { canonical: "/ai-cyber-intelligence/" },
+  path: "/ai-cyber-intelligence/",
 };
+
+export const metadata: Metadata = pageMetadata(seo);
 
 const pillars = [
   ["AI-Assisted Detection", "Identify abnormal behavior and emerging threats faster."],
@@ -22,6 +26,7 @@ const inputs = ["Threat Intelligence", "Human Expertise", "Automation", "Securit
 export default function AICyberIntelligencePage() {
   return (
     <main>
+      <JsonLd data={pageJsonLd(seo, { service: true })} />
       <Navbar />
 
       <PageHero

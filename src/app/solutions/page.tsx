@@ -2,22 +2,27 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Footer from "../components/Footer";
+import JsonLd from "../components/JsonLd";
 import Navbar from "../components/Navbar";
 import { Arrow, CtaBand, PageHero, SectionHeader } from "../components/ui";
 import { capabilities, slugify } from "../lib/content";
 import { solutions } from "../lib/site";
 import { domains } from "../lib/technologies";
+import { pageJsonLd, pageMetadata, type PageSeo } from "../lib/seo";
 
-export const metadata: Metadata = {
+const seo: PageSeo = {
   title: "Cybersecurity Solutions",
   description:
     "Network, cloud, identity, endpoint, data and application security and security operations — designed and integrated across the enterprise by SECORVIX.",
-  alternates: { canonical: "/solutions/" },
+  path: "/solutions/",
 };
+
+export const metadata: Metadata = pageMetadata(seo);
 
 export default function SolutionsPage() {
   return (
     <main>
+      <JsonLd data={pageJsonLd(seo)} />
       <Navbar />
 
       <PageHero

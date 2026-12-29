@@ -4,6 +4,17 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
 
+  // One address for search engines: send www to the bare domain. Pages keep
+  // their trailing slash so visitors are redirected once, not twice; the second
+  // rule covers files such as /robots.txt.
+  async redirects() {
+    const www = { type: "host" as const, value: "www.secorvix-ai.com" };
+    return [
+      { source: "/:path([^.]+)/", has: [www], destination: "https://secorvix-ai.com/:path/", permanent: true },
+      { source: "/:path*", has: [www], destination: "https://secorvix-ai.com/:path*", permanent: true },
+    ];
+  },
+
   // Pages are prerendered, and Next.js marks them with `s-maxage=31536000`
   // (one year). GoDaddy's cache then kept serving old copies of inner pages
   // after a new version was published. Tell browsers and the hosting cache to

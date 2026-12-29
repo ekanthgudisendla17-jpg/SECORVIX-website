@@ -1,12 +1,17 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Footer from "./components/Footer";
+import JsonLd from "./components/JsonLd";
 import Navbar from "./components/Navbar";
 import PostCard from "./components/PostCard";
 import ServicesMap from "./components/ServicesMap";
 import { Arrow, buttonGhost, buttonPrimary, CtaBand, SectionHeader } from "./components/ui";
 import { capabilities, industries } from "./lib/content";
 import { getPosts } from "./lib/posts";
+import { homeJsonLd, pageMetadata, siteDescription, siteTitle } from "./lib/seo";
+
+export const metadata: Metadata = pageMetadata({ title: siteTitle, description: siteDescription, path: "/" });
 
 const pillars = [
   ["Security", "Protect assets, identities and data."],
@@ -55,6 +60,7 @@ export default async function Home() {
 
   return (
     <main>
+      <JsonLd data={homeJsonLd} />
       <Navbar />
 
       {/* Hero */}

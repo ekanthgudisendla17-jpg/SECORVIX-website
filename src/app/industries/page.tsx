@@ -1,16 +1,20 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Footer from "../components/Footer";
+import JsonLd from "../components/JsonLd";
 import Navbar from "../components/Navbar";
 import { CtaBand, PageHero, SectionHeader } from "../components/ui";
 import { industries } from "../lib/content";
+import { pageJsonLd, pageMetadata, type PageSeo } from "../lib/seo";
 
-export const metadata: Metadata = {
+const seo: PageSeo = {
   title: "Industries",
   description:
     "Cybersecurity for banking, government, manufacturing, healthcare, technology, education and critical infrastructure.",
-  alternates: { canonical: "/industries/" },
+  path: "/industries/",
 };
+
+export const metadata: Metadata = pageMetadata(seo);
 
 const approach = [
   ["Risk Alignment", "Align security priorities with operational and business risk."],
@@ -24,6 +28,7 @@ const approach = [
 export default function IndustriesPage() {
   return (
     <main>
+      <JsonLd data={pageJsonLd(seo)} />
       <Navbar />
 
       <PageHero

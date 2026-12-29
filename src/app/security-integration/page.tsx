@@ -1,15 +1,19 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Footer from "../components/Footer";
+import JsonLd from "../components/JsonLd";
 import Navbar from "../components/Navbar";
 import { CtaBand, PageHero, SectionHeader } from "../components/ui";
+import { pageJsonLd, pageMetadata, type PageSeo } from "../lib/seo";
 
-export const metadata: Metadata = {
+const seo: PageSeo = {
   title: "Security Integration",
   description:
     "Vendor-neutral security architecture, technology integration, migration, consolidation and automation that turn disconnected tools into one integrated architecture.",
-  alternates: { canonical: "/security-integration/" },
+  path: "/security-integration/",
 };
+
+export const metadata: Metadata = pageMetadata(seo);
 
 const lifecycle = ["Discover", "Assess", "Design", "Integrate", "Implement", "Optimize", "Monitor", "Evolve"];
 
@@ -27,6 +31,7 @@ const capabilities = [
 export default function SecurityIntegrationPage() {
   return (
     <main>
+      <JsonLd data={pageJsonLd(seo, { service: true })} />
       <Navbar />
 
       <PageHero

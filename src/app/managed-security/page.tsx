@@ -1,15 +1,19 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Footer from "../components/Footer";
+import JsonLd from "../components/JsonLd";
 import Navbar from "../components/Navbar";
 import { CtaBand, PageHero, SectionHeader } from "../components/ui";
+import { pageJsonLd, pageMetadata, type PageSeo } from "../lib/seo";
 
-export const metadata: Metadata = {
+const seo: PageSeo = {
   title: "Managed Security",
   description:
     "SOC, SIEM, threat detection, threat hunting, incident response, MDR, security automation and analytics for continuous protection.",
-  alternates: { canonical: "/managed-security/" },
+  path: "/managed-security/",
 };
+
+export const metadata: Metadata = pageMetadata(seo);
 
 const services = [
   ["SOC Services", "Centralized security monitoring and operations."],
@@ -25,6 +29,7 @@ const services = [
 export default function ManagedSecurityPage() {
   return (
     <main>
+      <JsonLd data={pageJsonLd(seo, { service: true })} />
       <Navbar />
 
       <PageHero
